@@ -9,8 +9,8 @@ var version = "dev"
 func NewRootCmd() *cobra.Command {
 	rootCmd := &cobra.Command{
 		Use:   "posthog",
-		Short: "PostHog CLI for managing feature flags",
-		Long:  "A command-line interface for managing PostHog feature flags.",
+		Short: "PostHog CLI",
+		Long:  "A command-line interface for PostHog.",
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
@@ -22,6 +22,7 @@ func NewRootCmd() *cobra.Command {
 	rootCmd.AddCommand(newVersionCmd())
 	rootCmd.AddCommand(newFlagCmd())
 	rootCmd.AddCommand(newInitCmd())
+	rootCmd.AddCommand(newEventCmd())
 
 	return rootCmd
 }

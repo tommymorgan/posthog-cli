@@ -443,9 +443,10 @@ func TestNoAPIKeyShowsHelpfulError(t *testing.T) {
 		"flag", "list",
 	})
 
-	// Clear env vars
+	// Clear env vars and prevent config file from being read
 	t.Setenv("POSTHOG_API_KEY", "")
 	t.Setenv("POSTHOG_PROJECT_ID", "")
+	t.Setenv("HOME", t.TempDir())
 
 	err := rootCmd.Execute()
 	if err == nil {
